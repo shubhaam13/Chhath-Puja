@@ -1,0 +1,6 @@
+{
+  "name": "छठ - एक शाम, एक घाट, एक याद",
+  "description": "An immersive nostalgic digital experience celebrating Chhath Puja culture at a Bihar river ghat with interactive environment and Chhath radio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
