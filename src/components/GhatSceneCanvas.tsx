@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FloatingDiya, TimePhaseConfig } from '../types';
 import { audioEngine } from '../services/audioSynth';
-import { Sparkles, Bell, Eye } from 'lucide-react';
+import { Sparkles, Bell } from 'lucide-react';
 
 interface GhatSceneCanvasProps {
   timeConfig: TimePhaseConfig;
@@ -24,6 +24,7 @@ export function GhatSceneCanvas({
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [sunClickCount, setSunClickCount] = useState<number>(0);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [showPhaseMenu, setShowPhaseMenu] = useState<boolean>(false);
 
   // Show Toast notice
   const showToast = (msg: string) => {
@@ -96,10 +97,19 @@ export function GhatSceneCanvas({
       id="ghat-canvas-section"
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className={`relative w-full h-[85vh] min-h-[580px] max-h-[850px] overflow-hidden select-none transition-all duration-1000 ${
+      className={`relative w-full h-[55vh] min-h-[380px] max-h-[600px] rounded-3xl border border-[#f59e0b]/30 shadow-2xl overflow-hidden select-none transition-all duration-1000 ${
         isArghyaActive ? 'brightness-110 saturate-125 shadow-[0_0_80px_rgba(255,78,0,0.5)]' : ''
       }`}
     >
+      {/* Clean Top Indicator Badge */}
+      <div className="absolute top-4 left-4 z-30 pointer-events-none">
+        <div className="glass-panel-warm px-3.5 py-1.5 rounded-full border border-[#f59e0b]/30 flex items-center gap-2 shadow-lg backdrop-blur-md">
+          <span className="w-2 h-2 rounded-full bg-[#f59e0b] animate-pulse" />
+          <span className="font-devanagari text-xs font-semibold text-[#fef3c7]">
+            {timeConfig.subLabel} <span className="text-[#f59e0b] font-mono font-bold">({timeConfig.timeDisplay})</span>
+          </span>
+        </div>
+      </div>
       {/* ARGHYA RITUAL CEREMONY OVERLAY */}
       <AnimatePresence>
         {isArghyaActive && (
@@ -254,7 +264,7 @@ export function GhatSceneCanvas({
         <div className="absolute left-[65%] bottom-[40%] w-2 h-20 bg-gradient-to-t from-amber-200/30 to-transparent rounded-full animate-incense [animation-delay:1.5s]" />
       </div>
 
-      {/* Layer 3: RIVER & WATER REFLECTIONS */}
+      {/* Layer 3: RIVER & WATER */}
       <div
         onClick={handleRiverClick}
         className={`absolute bottom-0 left-0 right-0 h-[42%] bg-gradient-to-b ${timeConfig.riverGradient} transition-colors duration-1000 cursor-pointer overflow-hidden border-t border-[#f59e0b]/20`}
@@ -262,18 +272,6 @@ export function GhatSceneCanvas({
           transform: `translate3d(${mousePos.x * -30}px, ${mousePos.y * -20}px, 0)`,
         }}
       >
-        {/* Water Surface Shimmer */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.25)_0%,transparent_75%)] animate-pulse-glow" />
-
-        {/* Ripple Click Animations */}
-        {ripples.map((r) => (
-          <span
-            key={r.id}
-            className="absolute -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border border-[#fef3c7]/60 animate-ping pointer-events-none"
-            style={{ left: r.x, top: r.y }}
-          />
-        ))}
-
         {/* User Floating Diyas on River */}
         {floatingDiyas.map((diya) => (
           <motion.div
@@ -304,8 +302,6 @@ export function GhatSceneCanvas({
             <div className="w-4 h-6 bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-200 rounded-full animate-flame shadow-[0_0_15px_rgba(251,146,60,0.9)]" />
             {/* Clay Base */}
             <div className="w-7 h-2 bg-[#78350f] rounded-b-full border-t border-amber-500/50" />
-            {/* Water Reflection */}
-            <div className="w-10 h-3 bg-amber-500/30 rounded-full blur-xs mt-0.5" />
 
             {/* Hover Wish Tooltip */}
             <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-full mb-2 glass-panel px-3 py-1 rounded-lg text-[11px] font-devanagari text-[#fef3c7] whitespace-nowrap pointer-events-none shadow-lg">
@@ -318,13 +314,11 @@ export function GhatSceneCanvas({
         <div className="absolute left-[20%] bottom-[35%] z-10 flex flex-col items-center animate-float-gentle">
           <div className="w-3 h-5 bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 rounded-full animate-flame shadow-[0_0_12px_rgba(245,158,11,0.8)]" />
           <div className="w-6 h-2 bg-[#542308] rounded-b-full" />
-          <div className="w-8 h-2 bg-amber-500/20 rounded-full blur-xs" />
         </div>
 
         <div className="absolute left-[70%] bottom-[25%] z-10 flex flex-col items-center animate-float-gentle [animation-delay:1.5s]">
           <div className="w-3 h-5 bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 rounded-full animate-flame shadow-[0_0_12px_rgba(245,158,11,0.8)]" />
           <div className="w-6 h-2 bg-[#542308] rounded-b-full" />
-          <div className="w-8 h-2 bg-amber-500/20 rounded-full blur-xs" />
         </div>
       </div>
 
@@ -387,17 +381,6 @@ export function GhatSceneCanvas({
           </div>
         </div>
       </div>
-
-      {/* Floating Action Button: Light a Diya */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={onLightDiyaRequested}
-        className="absolute bottom-6 right-6 z-30 font-devanagari font-bold text-sm px-4 py-2.5 rounded-full bg-gradient-to-r from-[#ea580c] via-[#f59e0b] to-[#ea580c] text-stone-950 shadow-[0_0_20px_rgba(245,158,11,0.6)] border border-amber-300/40 flex items-center gap-2 cursor-pointer"
-      >
-        <Sparkles className="w-4 h-4 text-stone-950 fill-stone-950" />
-        <span>नदी में दीया बहाएँ (मनोकामना)</span>
-      </motion.button>
     </div>
   );
 }

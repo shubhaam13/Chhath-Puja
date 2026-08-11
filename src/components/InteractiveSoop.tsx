@@ -78,12 +78,12 @@ export function InteractiveSoop({ onSoopClick }: InteractiveSoopProps) {
       ))}
 
       {/* CENTRAL BAMBOO SOOP CONTAINER */}
-      <div className="relative group cursor-pointer max-w-xl w-full">
+      <div className="relative group cursor-pointer max-w-xl w-full select-none touch-manipulation">
         <motion.div
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.97 }}
           onClick={handleSoopClick}
-          className="glass-panel-warm rounded-3xl p-6 md:p-8 border-2 border-[#f59e0b]/40 shadow-[0_15px_50px_rgba(234,88,12,0.3)] relative overflow-hidden transition-all duration-300"
+          className="glass-panel-warm rounded-3xl p-6 md:p-8 border-2 border-[#f59e0b]/40 shadow-[0_15px_50px_rgba(234,88,12,0.3)] relative overflow-hidden transition-all duration-300 touch-card"
         >
           {/* Subtle Bamboo Weave Texture Overlay */}
           <div className="absolute inset-0 bg-[radial-gradient(#78350f_1px,transparent_1px)] [background-size:12px_12px] opacity-15 pointer-events-none" />
@@ -104,8 +104,8 @@ export function InteractiveSoop({ onSoopClick }: InteractiveSoopProps) {
           {/* Visual Illustration of Prasad items in Soop */}
           <div className="relative h-48 md:h-56 bg-gradient-to-b from-[#2a1308]/60 to-[#120804]/90 rounded-2xl border border-[#78350f]/40 p-4 flex flex-col justify-between overflow-hidden">
             {/* Center Glowing Diya Flame */}
-            <div className="absolute left-1/2 top-10 -translate-x-1/2 flex flex-col items-center z-10">
-              <div className="w-6 h-10 bg-gradient-to-t from-red-600 via-amber-400 to-yellow-100 rounded-full animate-flame shadow-[0_0_25px_rgba(245,158,11,1)] group-hover:scale-110 transition-transform" />
+            <div className="absolute left-1/2 top-10 -translate-x-1/2 flex flex-col items-center z-10 pointer-events-none">
+              <div className="w-6 h-10 bg-gradient-to-t from-red-600 via-amber-400 to-yellow-100 rounded-full animate-flame shadow-[0_0_25px_rgba(245,158,11,1)] sm:group-hover:scale-110 transition-transform" />
               <div className="w-10 h-3 bg-[#542308] rounded-b-full border-t border-amber-500/60" />
             </div>
 
@@ -124,9 +124,10 @@ export function InteractiveSoop({ onSoopClick }: InteractiveSoopProps) {
                     e.stopPropagation();
                     setSelectedItem(item);
                   }}
-                  className="p-2.5 rounded-xl bg-[#2a170d]/80 hover:bg-[#3d2214] border border-[#f59e0b]/20 hover:border-[#f59e0b]/60 transition-all flex flex-col items-center text-center group/item"
+                  type="button"
+                  className="p-2.5 rounded-xl bg-[#2a170d]/80 sm:hover:bg-[#3d2214] active:bg-[#3d2214] active:scale-95 border border-[#f59e0b]/20 sm:hover:border-[#f59e0b]/60 active:border-[#f59e0b]/60 transition-all flex flex-col items-center text-center group/item touch-manipulation select-none min-h-[44px] justify-center cursor-pointer"
                 >
-                  <div className="mb-1 p-1.5 rounded-lg bg-[#190d07] group-hover/item:scale-110 transition-transform">
+                  <div className="mb-1 p-1.5 rounded-lg bg-[#190d07] sm:group-hover/item:scale-110 active:scale-110 transition-transform">
                     {getItemIcon(item.iconName)}
                   </div>
                   <span className="font-devanagari text-xs font-semibold text-[#fef3c7] truncate w-full">
@@ -162,7 +163,8 @@ export function InteractiveSoop({ onSoopClick }: InteractiveSoopProps) {
             >
               <button
                 onClick={() => setSelectedItem(null)}
-                className="absolute top-4 right-4 text-[#fef3c7]/60 hover:text-[#fef3c7] text-sm bg-[#2a1308] px-2.5 py-1 rounded-lg"
+                type="button"
+                className="absolute top-4 right-4 text-[#fef3c7]/70 sm:hover:text-[#fef3c7] active:text-[#fef3c7] text-sm bg-[#2a1308] px-3 py-2 rounded-lg touch-manipulation select-none active:scale-95 min-h-[44px] flex items-center justify-center border border-[#f59e0b]/20 cursor-pointer"
               >
                 बंद करें ✕
               </button>

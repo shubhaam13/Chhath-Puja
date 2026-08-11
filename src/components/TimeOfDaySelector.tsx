@@ -37,10 +37,11 @@ export function TimeOfDaySelector({
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button
               onClick={onActivateSandhyaArghya}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-xl font-devanagari font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer border ${
+              type="button"
+              className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl font-devanagari font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer border min-h-[44px] touch-manipulation select-none active:scale-95 ${
                 currentPhase.id === 'sandhya_arghya'
                   ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-stone-950 border-amber-300 shadow-[0_0_15px_rgba(234,88,12,0.6)]'
-                  : 'bg-[#2a1308]/80 text-[#fef3c7] hover:bg-[#3d1d0c] border-[#78350f]/40'
+                  : 'bg-[#2a1308]/80 text-[#fef3c7] sm:hover:bg-[#3d1d0c] active:bg-[#3d1d0c] border-[#78350f]/40'
               }`}
             >
               <Sunset className="w-4 h-4 text-amber-300" />
@@ -49,10 +50,11 @@ export function TimeOfDaySelector({
 
             <button
               onClick={onActivateUshaArghya}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-xl font-devanagari font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer border ${
+              type="button"
+              className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl font-devanagari font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer border min-h-[44px] touch-manipulation select-none active:scale-95 ${
                 currentPhase.id === 'usha_arghya'
                   ? 'bg-gradient-to-r from-rose-600 via-amber-500 to-yellow-400 text-stone-950 border-amber-200 shadow-[0_0_15px_rgba(244,63,94,0.6)]'
-                  : 'bg-[#2a1308]/80 text-[#fef3c7] hover:bg-[#3d1d0c] border-[#78350f]/40'
+                  : 'bg-[#2a1308]/80 text-[#fef3c7] sm:hover:bg-[#3d1d0c] active:bg-[#3d1d0c] border-[#78350f]/40'
               }`}
             >
               <Sunrise className="w-4 h-4 text-amber-200" />
@@ -62,17 +64,18 @@ export function TimeOfDaySelector({
         </div>
 
         {/* Timeline Buttons Horizontal Scroll */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none touch-manipulation">
           {TIME_PHASES.map((phase) => {
             const isActive = currentPhase.id === phase.id;
             return (
               <button
                 key={phase.id}
                 onClick={() => onPhaseChange(phase)}
-                className={`flex-shrink-0 px-3.5 py-2.5 rounded-2xl transition-all flex flex-col items-center min-w-[105px] border cursor-pointer ${
+                type="button"
+                className={`flex-shrink-0 px-3.5 py-2.5 rounded-2xl transition-all flex flex-col items-center min-w-[105px] border cursor-pointer touch-manipulation select-none min-h-[44px] justify-center active:scale-95 ${
                   isActive
                     ? 'bg-gradient-to-b from-[#ea580c]/30 to-[#f59e0b]/20 border-[#f59e0b] shadow-[0_0_15px_rgba(245,158,11,0.4)] scale-105'
-                    : 'bg-[#180d08]/60 hover:bg-[#28160e] border-[#78350f]/20 opacity-75 hover:opacity-100'
+                    : 'bg-[#180d08]/60 sm:hover:bg-[#28160e] active:bg-[#28160e] border-[#78350f]/20 opacity-75 sm:hover:opacity-100'
                 }`}
               >
                 <div className="flex items-center gap-1 mb-1">

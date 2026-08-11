@@ -15,6 +15,22 @@
   }
   .touch-manipulation {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .touch-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+/* Touch device optimization & hover alternatives */
+@media (hover: none) {
+  /* On touch devices, prevent sticky hover background/borders after tapping */
+  .no-sticky-hover:hover {
+    background-color: inherit;
+    border-color: inherit;
+    color: inherit;
   }
 }
 
