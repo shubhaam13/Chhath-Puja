@@ -95,13 +95,13 @@ export default function App() {
           {/* MAIN HERO VIEWPORT */}
           <header className="relative min-h-screen flex flex-col justify-between pt-6 pb-12 px-4 sm:px-8 max-w-7xl mx-auto z-20">
             {/* Top Minimal Branding Header */}
-            <div className="flex items-center justify-between gap-4 w-full border-b border-[#f59e0b]/15 pb-4">
-              <div className="flex items-center gap-2">
-                <div className="p-2 rounded-xl bg-[#21110a] border border-[#f59e0b]/30">
+            <div className="flex flex-wrap items-center justify-between gap-3 w-full border-b border-[#f59e0b]/20 pb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-xl bg-[#21110a] border border-[#f59e0b]/40 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
                   <Sparkles className="w-5 h-5 text-[#f59e0b]" />
                 </div>
                 <div>
-                  <h2 className="font-yatra text-lg text-[#fef3c7] leading-none">
+                  <h2 className="font-yatra text-lg sm:text-xl text-[#fef3c7] leading-none">
                     छठ महापर्व
                   </h2>
                   <p className="font-devanagari text-[11px] text-[#f59e0b]/80">
@@ -110,14 +110,22 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Micro Environmental Tags */}
-              <div className="flex items-center gap-3 text-xs font-devanagari text-[#fef3c7]/70">
-                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1e0e07]/80 border border-[#f59e0b]/20">
+              {/* Top Presence & Environmental Status Indicators */}
+              <div className="flex items-center gap-2.5 text-xs font-devanagari text-[#fef3c7]/80">
+                {/* LIVE PRESENCE INDICATOR */}
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1e0e07]/90 border border-[#f59e0b]/30 shadow-[0_0_12px_rgba(245,158,11,0.25)] select-none">
+                  <span className="w-2 h-2 rounded-full bg-[#ff4e00] animate-ping" />
+                  <span className="font-mono text-[11px] font-bold text-[#f59e0b] uppercase tracking-wider">
+                    ● GHAT RADIO LIVE
+                  </span>
+                </div>
+
+                <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1e0e07]/80 border border-[#f59e0b]/20">
                   <MapPin className="w-3.5 h-3.5 text-[#f59e0b]" />
                   <span>घाट नंबर 03</span>
                 </div>
 
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1e0e07]/80 border border-[#f59e0b]/20">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1e0e07]/80 border border-[#f59e0b]/20">
                   <Sunset className="w-3.5 h-3.5 text-orange-400" />
                   <span>{currentPhase.subLabel}: {currentPhase.timeDisplay}</span>
                 </div>
@@ -125,33 +133,35 @@ export default function App() {
             </div>
 
             {/* HERO TYPOGRAPHY CENTER */}
-            <div className="my-auto py-8 text-center flex flex-col items-center">
+            <div className="my-auto py-6 sm:py-10 text-center flex flex-col items-center">
               <motion.div
-                initial={{ y: 30, opacity: 0 }}
+                initial={{ y: 25, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 1, ease: 'easeOut' }}
+                className="w-full max-w-4xl px-2"
               >
                 {/* Large Elegant Devanagari Title */}
-                <h1 className="font-yatra text-7xl sm:text-9xl md:text-[11rem] text-transparent bg-clip-text bg-gradient-to-b from-[#fef3c7] via-[#f59e0b] to-[#ea580c] tracking-widest drop-shadow-[0_10px_40px_rgba(234,88,12,0.6)] leading-none my-2 select-none">
+                <h1 className="font-yatra text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] text-transparent bg-clip-text bg-gradient-to-b from-[#fef3c7] via-[#f59e0b] to-[#ea580c] tracking-widest drop-shadow-[0_10px_40px_rgba(234,88,12,0.6)] leading-none my-2 select-none">
                   छठ
                 </h1>
 
                 {/* Subtitle */}
-                <p className="font-devanagari text-2xl sm:text-3xl md:text-4xl text-[#fef3c7] font-serif font-semibold tracking-wide mt-2">
+                <p className="font-devanagari text-xl sm:text-3xl md:text-4xl text-[#fef3c7] font-serif font-semibold tracking-wide mt-2">
                   एक शाम, एक घाट, एक याद।
                 </p>
 
                 {/* Bihari Nostalgic Callout */}
-                <p className="font-devanagari text-lg sm:text-xl text-[#f59e0b] mt-3 italic font-medium">
+                <p className="font-devanagari text-base sm:text-xl text-[#f59e0b] mt-3 italic font-medium">
                   "घाट पर चलऽ… सूरज डूबे वाला बा।"
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
                     onClick={handleActivateSandhyaArghya}
-                    className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ea580c] to-[#f59e0b] text-stone-950 font-devanagari font-bold text-xs shadow-[0_0_20px_rgba(234,88,12,0.5)] hover:brightness-110 transition-all cursor-pointer"
+                    aria-label="छठ पूजा अनुभव"
+                    className="px-6 py-3 rounded-full bg-gradient-to-r from-[#ea580c] via-[#f59e0b] to-[#ea580c] text-stone-950 font-devanagari font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(234,88,12,0.6)] hover:brightness-110 active:scale-95 transition-all cursor-pointer min-h-[44px] flex items-center justify-center touch-manipulation"
                   >
-                    🌅 संध्या अर्घ्य अनुभव
+                    🌅 छठ पूजा अनुभव
                   </button>
 
                   <button
@@ -159,9 +169,10 @@ export default function App() {
                       const el = document.getElementById('ghat-radio-section');
                       el?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="px-5 py-2.5 rounded-full bg-[#21110a] hover:bg-[#381c11] text-[#fef3c7] font-devanagari font-bold text-xs border border-[#f59e0b]/40 transition-all flex items-center gap-2 cursor-pointer"
+                    aria-label="घाट रेडियो सुनें"
+                    className="px-6 py-3 rounded-full bg-[#21110a] hover:bg-[#381c11] text-[#fef3c7] font-devanagari font-bold text-xs sm:text-sm border border-[#f59e0b]/40 active:scale-95 transition-all flex items-center gap-2 cursor-pointer min-h-[44px] justify-center touch-manipulation"
                   >
-                    <Music className="w-3.5 h-3.5 text-[#f59e0b]" />
+                    <Music className="w-4 h-4 text-[#f59e0b]" />
                     <span>घाट रेडियो सुनें</span>
                   </button>
                 </div>

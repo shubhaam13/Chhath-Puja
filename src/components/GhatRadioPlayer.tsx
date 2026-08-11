@@ -77,7 +77,7 @@ export function GhatRadioPlayer({ onPlayStateChange, showFullSectionDeck = true 
   const [isError, setIsError] = useState<boolean>(false);
   const [showPlaylistModal, setShowPlaylistModal] = useState<boolean>(false);
   const [isMainSectionInView, setIsMainSectionInView] = useState<boolean>(false);
-  const [isMinimized, setIsMinimized] = useState<boolean>(false);
+  const [isMinimized, setIsMinimized] = useState<boolean>(true);
 
   // IntersectionObserver to auto-hide floating bar when full deck section is on screen
   useEffect(() => {
@@ -175,7 +175,7 @@ export function GhatRadioPlayer({ onPlayStateChange, showFullSectionDeck = true 
         events: {
           onReady: (event) => {
             setIsReady(true);
-            setPlayerStatusText('RADIO READY');
+            setPlayerStatusText('● GHAT RADIO READY');
             try {
               event.target.setVolume(85);
             } catch {
@@ -189,7 +189,7 @@ export function GhatRadioPlayer({ onPlayStateChange, showFullSectionDeck = true 
               if (state === window.YT.PlayerState.PLAYING) {
                 setIsPlaying(true);
                 setIsError(false);
-                setPlayerStatusText('● LIVE FROM GHAT');
+                setPlayerStatusText('● GHAT RADIO LIVE');
                 startProgressLoop();
                 if (onPlayStateChange) onPlayStateChange(true);
               } else if (state === window.YT.PlayerState.PAUSED) {
@@ -198,7 +198,7 @@ export function GhatRadioPlayer({ onPlayStateChange, showFullSectionDeck = true 
                 stopProgressLoop();
                 if (onPlayStateChange) onPlayStateChange(false);
               } else if (state === window.YT.PlayerState.BUFFERING) {
-                setPlayerStatusText('○ CONNECTING TO GHAT RADIO');
+                setPlayerStatusText('○ गीत लोड हो रहा है…');
               } else if (state === window.YT.PlayerState.ENDED) {
                 if (playerRef.current) {
                   playerRef.current.nextVideo();
@@ -208,7 +208,7 @@ export function GhatRadioPlayer({ onPlayStateChange, showFullSectionDeck = true 
           },
           onError: () => {
             setIsError(true);
-            setPlayerStatusText('○ SONG UNPLAYABLE');
+            setPlayerStatusText('○ यह गीत अभी नहीं बज सकता');
             setTimeout(() => {
               if (playerRef.current) {
                 playerRef.current.nextVideo();
@@ -316,40 +316,35 @@ export function GhatRadioPlayer({ onPlayStateChange, showFullSectionDeck = true 
         </section>
       )}
 
-      {/* Floating Ghat Radio Bar (Desktop bottom-right / Mobile fixed bottom) - Auto-hides when main deck section is in view */}
-      <AnimatePresence>
-        {!isMainSectionInView && (
-          <motion.div
-            initial={{ y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-40"
-          >
-            <VinylRecordDeck
-              isPlaying={isPlaying}
-              isReady={isReady}
-              currentTrackTitle={currentTrackTitle}
-              currentArtist={currentArtist}
-              currentTrackIndex={currentTrackIndex}
-              totalTracks={totalTracks}
-              currentTime={currentTime}
-              duration={duration}
-              isMuted={isMuted}
-              playerStatusText={playerStatusText}
-              onPlayPause={handlePlayPause}
-              onNext={handleNext}
-              onPrevious={handlePrevious}
-              onSeek={handleSeek}
-              onToggleMute={handleToggleMute}
-              onOpenPlaylist={() => setShowPlaylistModal(true)}
-              compact={true}
-              isMinimized={isMinimized}
-              onToggleMinimize={() => setIsMinimized(!isMinimized)}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Floating Ghat Radio Bar (Desktop bottom-right / Mobile fixed bottom) */}
+      <motion.div
+        initial={{ y: 80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-40 safe-pb"
+      >
+        <VinylRecordDeck
+          isPlaying={isPlaying}
+          isReady={isReady}
+          currentTrackTitle={currentTrackTitle}
+          currentArtist={currentArtist}
+          currentTrackIndex={currentTrackIndex}
+          totalTracks={totalTracks}
+          currentTime={currentTime}
+          duration={duration}
+          isMuted={isMuted}
+          playerStatusText={playerStatusText}
+          onPlayPause={handlePlayPause}
+          onNext={handleNext}
+          onPrevious={handlePrevious}
+          onSeek={handleSeek}
+          onToggleMute={handleToggleMute}
+          onOpenPlaylist={() => setShowPlaylistModal(true)}
+          compact={true}
+          isMinimized={isMinimized}
+          onToggleMinimize={() => setIsMinimized(!isMinimized)}
+        />
+      </motion.div>
 
       {/* Playlist Selector Modal */}
       <AnimatePresence>

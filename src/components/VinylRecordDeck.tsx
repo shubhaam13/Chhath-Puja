@@ -55,43 +55,46 @@ export function VinylRecordDeck({
   if (compact) {
     if (isMinimized) {
       return (
-        <div className="glass-panel-warm rounded-full px-4 py-2 border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-2xl flex items-center justify-between gap-3 text-xs">
+        <div className="glass-panel-warm rounded-full px-4 py-2 border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.85)] backdrop-blur-2xl flex items-center justify-between gap-3 text-xs select-none touch-manipulation">
           <button
             onClick={onPlayPause}
-            className="flex items-center gap-2 min-w-0 cursor-pointer group"
+            className="flex items-center gap-2.5 min-w-0 cursor-pointer group active:scale-95 transition-transform"
+            aria-label={isPlaying ? 'पॉज करें' : 'प्ले करें'}
           >
             <div
-              className={`w-7 h-7 rounded-full bg-[#ff4e00] flex items-center justify-center flex-shrink-0 text-white ${
+              className={`w-8 h-8 rounded-full bg-gradient-to-tr from-[#ea580c] to-[#ff4e00] flex items-center justify-center flex-shrink-0 text-white shadow-md ${
                 isPlaying ? 'animate-[spin_4s_linear_infinite]' : ''
               }`}
             >
-              <Disc className="w-4 h-4" />
+              <Disc className="w-4 h-4 text-amber-200" />
             </div>
             <div className="min-w-0 text-left">
-              <span className="font-devanagari font-semibold text-white truncate block max-w-[140px] sm:max-w-[180px]">
+              <span className="font-devanagari font-semibold text-white truncate block max-w-[130px] sm:max-w-[200px] text-xs">
                 {currentTrackTitle}
               </span>
-              <span className="text-[10px] text-[#ff4e00] font-mono block uppercase">
-                {isPlaying ? '● LIVE PLAYING' : 'PAUSED'}
+              <span className="text-[10px] text-[#ff4e00] font-mono block uppercase tracking-wider font-bold">
+                {playerStatusText}
               </span>
             </div>
           </button>
 
-          <div className="flex items-center gap-1.5 flex-shrink-0">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <button
               onClick={onPlayPause}
               disabled={!isReady}
-              className="p-1.5 rounded-full bg-[#ff4e00] text-white hover:bg-[#ff6a20] cursor-pointer"
+              aria-label={isPlaying ? 'पॉज करें' : 'प्ले करें'}
+              className="p-2.5 rounded-full bg-[#ff4e00] text-white hover:bg-[#ff6a20] active:scale-95 transition-transform cursor-pointer shadow-md min-w-[38px] min-h-[38px] flex items-center justify-center"
             >
-              {isPlaying ? <Pause className="w-3.5 h-3.5 fill-white" /> : <Play className="w-3.5 h-3.5 fill-white ml-0.5" />}
+              {isPlaying ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-white ml-0.5" />}
             </button>
             {onToggleMinimize && (
               <button
                 onClick={onToggleMinimize}
                 title="प्लेयर खोलें"
-                className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                aria-label="प्लेयर खोलें"
+                className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white active:scale-95 transition-transform cursor-pointer min-w-[38px] min-h-[38px] flex items-center justify-center"
               >
-                <ChevronUp className="w-3.5 h-3.5" />
+                <ChevronUp className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -100,13 +103,13 @@ export function VinylRecordDeck({
     }
 
     return (
-      <div className="glass-panel-warm rounded-2xl p-3 sm:p-4 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl transition-all">
+      <div className="glass-panel-warm rounded-2xl p-3 sm:p-4 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-all select-none touch-manipulation">
         {/* Header Row */}
         <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-white/10">
           <div className="flex items-center gap-2 min-w-0">
             <Radio className={`w-4 h-4 ${isPlaying ? 'text-[#ff4e00] animate-pulse' : 'text-white/40'}`} />
             <span className="font-sans text-[11px] tracking-[0.2em] font-bold text-[#ff4e00] uppercase truncate">
-              Ghat Radio
+              GHAT RADIO
             </span>
             <span className="text-[10px] text-white/50 font-mono">
               ({currentTrackIndex + 1}/{totalTracks})
@@ -127,18 +130,20 @@ export function VinylRecordDeck({
             <button
               onClick={onOpenPlaylist}
               title="प्लेलिस्ट देखें"
-              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/80 hover:text-[#ff4e00] transition-colors border border-white/10 min-w-[32px] min-h-[32px] flex items-center justify-center cursor-pointer"
+              aria-label="प्लेलिस्ट देखें"
+              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 hover:text-[#ff4e00] active:scale-95 transition-all border border-white/10 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
             >
-              <ListMusic className="w-3.5 h-3.5" />
+              <ListMusic className="w-4 h-4" />
             </button>
 
             {onToggleMinimize && (
               <button
                 onClick={onToggleMinimize}
                 title="छोटा करें"
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/80 hover:text-[#ff4e00] transition-colors border border-white/10 min-w-[32px] min-h-[32px] flex items-center justify-center cursor-pointer"
+                aria-label="छोटा करें"
+                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 hover:text-[#ff4e00] active:scale-95 transition-all border border-white/10 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
               >
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -149,21 +154,21 @@ export function VinylRecordDeck({
           {/* Mini Vinyl Disk */}
           <button
             onClick={onPlayPause}
-            className="relative flex-shrink-0 group focus:outline-none cursor-pointer"
+            className="relative flex-shrink-0 group focus:outline-none cursor-pointer active:scale-95 transition-transform"
             title={isPlaying ? 'पॉज करें' : 'प्ले करें'}
+            aria-label={isPlaying ? 'पॉज करें' : 'प्ले करें'}
           >
             <div
-              className={`w-14 h-14 rounded-full bg-gradient-to-tr from-stone-950 via-stone-900 to-stone-950 border-2 border-stone-800 shadow-lg flex items-center justify-center relative overflow-hidden transition-transform ${
+              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-stone-950 via-stone-900 to-stone-950 border-2 border-stone-800 shadow-lg flex items-center justify-center relative overflow-hidden ${
                 isPlaying ? 'animate-[spin_4s_linear_infinite]' : ''
               }`}
             >
               {/* Vinyl Grooves */}
               <div className="absolute inset-1.5 rounded-full border border-white/10" />
               <div className="absolute inset-3 rounded-full border border-white/5" />
-              <div className="absolute inset-4.5 rounded-full border border-white/10" />
 
               {/* Center Record Label */}
-              <div className="w-5 h-5 rounded-full bg-[#ff4e00] flex items-center justify-center border border-amber-300 shadow-inner">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#ff4e00] flex items-center justify-center border border-amber-300 shadow-inner">
                 <Disc className="w-3 h-3 text-white" />
               </div>
             </div>
@@ -207,7 +212,8 @@ export function VinylRecordDeck({
             max={duration || 100}
             value={currentTime}
             onChange={onSeek}
-            className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ff4e00]"
+            aria-label="गीत प्रगति"
+            className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ff4e00] touch-manipulation"
           />
           <div className="flex items-center justify-between text-[10px] text-white/50 font-mono">
             <span>{formatTime(currentTime)}</span>
@@ -222,7 +228,8 @@ export function VinylRecordDeck({
               onClick={onPrevious}
               disabled={!isReady}
               title="पिछला गाना"
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white hover:text-[#ff4e00] transition-all border border-white/10 min-w-[38px] min-h-[38px] flex items-center justify-center cursor-pointer active:scale-95"
+              aria-label="पिछला गाना"
+              className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-white hover:text-[#ff4e00] transition-all border border-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
             >
               <SkipBack className="w-4 h-4" />
             </button>
@@ -231,7 +238,8 @@ export function VinylRecordDeck({
               onClick={onPlayPause}
               disabled={!isReady}
               title={isPlaying ? 'पॉज करें' : 'प्ले करें'}
-              className="px-4 py-2 rounded-xl bg-[#ff4e00] hover:bg-[#ff6a20] text-white font-bold flex items-center justify-center shadow-[0_0_15px_rgba(255,78,0,0.4)] active:scale-95 transition-all min-h-[38px] cursor-pointer"
+              aria-label={isPlaying ? 'पॉज करें' : 'प्ले करें'}
+              className="px-5 py-2.5 rounded-xl bg-[#ff4e00] hover:bg-[#ff6a20] active:scale-95 text-white font-bold flex items-center justify-center shadow-[0_0_15px_rgba(255,78,0,0.4)] transition-all min-h-[44px] cursor-pointer"
             >
               {isPlaying ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-white ml-0.5" />}
             </button>
@@ -240,7 +248,8 @@ export function VinylRecordDeck({
               onClick={onNext}
               disabled={!isReady}
               title="अगला गाना"
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white hover:text-[#ff4e00] transition-all border border-white/10 min-w-[38px] min-h-[38px] flex items-center justify-center cursor-pointer active:scale-95"
+              aria-label="अगला गाना"
+              className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-white hover:text-[#ff4e00] transition-all border border-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
             >
               <SkipForward className="w-4 h-4" />
             </button>
@@ -249,7 +258,8 @@ export function VinylRecordDeck({
           <button
             onClick={onToggleMute}
             title={isMuted ? 'अनम्यूट' : 'म्यूट'}
-            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 hover:text-[#ff4e00] transition-all border border-white/10 min-w-[38px] min-h-[38px] flex items-center justify-center cursor-pointer"
+            aria-label={isMuted ? 'अनम्यूट' : 'म्यूट'}
+            className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-white/80 hover:text-[#ff4e00] transition-all border border-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
           >
             {isMuted ? <VolumeX className="w-4 h-4 text-red-400" /> : <Volume2 className="w-4 h-4" />}
           </button>
